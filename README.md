@@ -36,9 +36,3 @@ A simple, beginner-friendly backend API built with **FastAPI**, **LangChain / La
 | `POST` | `/ingest-file` | Uploads a `.txt` or `.pdf` file and saves embeddings to FAISS |
 | `POST` | `/ask` | Runs the LangGraph + Gemini agent to answer or log a ticket |
 | `GET` | `/tickets` | Lists all JSON support tickets created by the agent |
-
-## 1-Hour Study Guide
-
-1. **First 15 min (`app/main.py`)**: Learn how `@app.get(...)` and `@app.post(...)` define routes and how Pydantic `BaseModel` validates JSON input/output.
-2. **Next 20 min (`app/rag.py`)**: Learn how `RecursiveCharacterTextSplitter` breaks text into chunks and `FAISS` stores embeddings for similarity search.
-3. **Last 25 min (`app/agent.py`)**: Learn how `@tool` exposes Python functions to Gemini and how `create_react_agent` decides which tool to call.
