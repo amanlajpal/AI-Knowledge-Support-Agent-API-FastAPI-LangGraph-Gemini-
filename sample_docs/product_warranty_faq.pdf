@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 803 >>
+stream
+BT
+/F1 12 Tf
+50 750 Td
+18 TL
+(CrocoTech Product Warranty & Support FAQ) Tj
+T* (1. Warranty Coverage: All CrocoTech laptops and smartwatches include a 1-year) Tj
+T* (   manufacturer warranty covering hardware defects and battery failure.) Tj
+T* (2. Accidental Damage: Water spills, cracked screens, and physical drops are) Tj
+T* (   not covered under the standard warranty unless CrocoCare+ was purchased.) Tj
+T* (3. Battery Replacement: Batteries that drop below 80% health within 12 months) Tj
+T* (   are replaced free of charge at any authorized service center.) Tj
+T* (4. Support Hours: Live support is available Monday to Saturday, 9 AM to 7 PM IST.) Tj
+T* (5. Escalations: If an issue is not resolved within 48 hours, ask the AI agent) Tj
+T* (   to log a support ticket with your email address.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001095 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1165
+%%EOF

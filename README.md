@@ -32,7 +32,8 @@ A simple, beginner-friendly backend API built with **FastAPI**, **LangChain / La
 | Method | Endpoint | What it does |
 | --- | --- | --- |
 | `GET` | `/health` | Checks if the API is running |
-| `POST` | `/ingest` | Chunks a document and saves embeddings to FAISS |
+| `POST` | `/ingest` | Chunks JSON text and saves embeddings to FAISS |
+| `POST` | `/ingest-file` | Uploads a `.txt` or `.pdf` file and saves embeddings to FAISS |
 | `POST` | `/ask` | Runs the LangGraph + Gemini agent to answer or log a ticket |
 | `GET` | `/tickets` | Lists all JSON support tickets created by the agent |
 

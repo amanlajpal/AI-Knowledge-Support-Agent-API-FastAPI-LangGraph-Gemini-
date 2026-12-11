@@ -2,14 +2,14 @@
 
 import os
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 # Load environment variables from .env before importing agent/rag modules.
 load_dotenv()
 
 from app.agent import load_tickets, run_agent  # noqa: E402
-from app.rag import ingest_text  # noqa: E402
+from app.rag import extract_text_from_file, ingest_text  # noqa: E402
 
 app = FastAPI(
     title="AI Knowledge & Support Agent API",
@@ -61,6 +61,24 @@ def ingest_document(payload: IngestRequest) -> IngestResponse:
     chunks_added = ingest_text(title=payload.title, content=payload.content)
     return IngestResponse(
         message=f"Ingested '{payload.title}' into vector store.",
+        chunks_added=chunks_added,
+    )
+
+
+@app.post("/ingest-file", response_model=IngestResponse)
+async def ingest_file(file: UploadFile = File(...)) -> IngestResponse:
+    """Upload a .txt or .pdf file, extract its text, and store it in FAISS."""
+    _require_api_key()
+    raw_bytes = await file.read()
+    filename = file.filename or "uploaded_file"
+    try:
+        text = extract_text_from_file(filename=filename, raw_bytes=raw_bytes)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    chunks_added = ingest_text(title=filename, content=text)
+    return IngestResponse(
+        message=f"Ingested '{filename}' into vector store.",
         chunks_added=chunks_added,
     )
 

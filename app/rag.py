@@ -1,7 +1,9 @@
 """RAG helper: splits documents into chunks and stores/searches them in FAISS."""
 
 import os
+from io import BytesIO
 from pathlib import Path
+from pypdf import PdfReader
 from langchain_community.vectorstores import FAISS
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -13,6 +15,22 @@ EMBEDDING_MODEL = os.getenv("GEMINI_EMBEDDING_MODEL", "models/gemini-embedding-0
 def _get_embeddings() -> GoogleGenerativeAIEmbeddings:
     """Create the Gemini embeddings client using GOOGLE_API_KEY."""
     return GoogleGenerativeAIEmbeddings(model=EMBEDDING_MODEL)
+
+
+def extract_text_from_file(filename: str, raw_bytes: bytes) -> str:
+    """Extract plain text from an uploaded .txt or .pdf file."""
+    suffix = Path(filename).suffix.lower()
+    if suffix == ".txt":
+        text = raw_bytes.decode("utf-8", errors="ignore")
+    elif suffix == ".pdf":
+        reader = PdfReader(BytesIO(raw_bytes))
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    else:
+        raise ValueError("Only .txt and .pdf files are supported.")
+
+    if not text.strip():
+        raise ValueError("The uploaded file contains no readable text.")
+    return text
 
 
 def ingest_text(title: str, content: str) -> int:
